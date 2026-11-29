@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#702e42">
+<title>Kashish & Sangam | A Beautiful Beginning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine:#702e42;
+  --dark:#3b202c;
+  --gold:#c19a62;
+  --lightgold:#ead3aa;
+  --cream:#fffaf3;
+  --pink:#f3e3dd;
+  --text:#543c42;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--cream);
+  color:var(--text);
+  font-family:'Montserrat',sans-serif;
+  overflow-x:hidden;
+}
+
+body.locked {overflow:hidden}
+
+.script {font-family:'Great Vibes',cursive}
+.serif {font-family:'Cormorant Garamond',serif}
+
+button {font-family:inherit}
+.hidden {display:none!important}
+
+/* =========================
+   GLOBAL DECORATIONS
+========================= */
+
+#particles {
+  position:fixed;
+  inset:0;
+  z-index:30;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.particle {
+  position:absolute;
+  top:-30px;
+  color:#d9a9a8;
+  opacity:.55;
+  animation:fall linear infinite;
+}
+
+@keyframes fall {
+  0% {transform:translateY(-10vh) rotate(0deg)}
+  100% {transform:translate(50px,110vh) rotate(400deg)}
+}
+
+.sparkle {
+  position:absolute;
+  color:#d9b477;
+  animation:twinkle 3s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes twinkle {
+  0%,100% {opacity:.2;transform:scale(.7)}
+  50% {opacity:1;transform:scale(1.3)}
+}
+
+.gold-line {
+  width:500px;
+  height:1px;
+  background:var(--gold);
+  margin:25px auto;
+}
+
+/* SCROLL PROGRESS */
+
+.progress-track {
+  position:fixed;
+  z-index:50;
+  top:0;
+  left:0;
+  width:100%;
+  height:3px;
+  background:transparent;
+}
+
+.progress-bar {
+  height:100%;
+  width:0;
+  background:var(--gold);
+}
+
+/* =========================
+   OPENING SCREEN
+========================= */
+
+.hero {
+  height:100svh;
+  min-height:650px;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:35px 20px;
+
+  background:
+  linear-gradient(rgba(35,17,25,.48),rgba(35,17,25,.78)),
+  url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85')
+  center/cover;
+}
+
+.hero-border {
+  position:absolute;
+  inset:15px;
+  border:1px solid rgba(230,195,142,.75);
+  pointer-events:none;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  animation:heroIn 2s ease both;
+}
+
+@keyframes heroIn {
+  from {opacity:0;transform:translateY(35px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.hero-top {
+  color:var(--lightgold);
+  font-size:15px;
+  letter-spacing:5px;
+  margin-bottom:35px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+  font-size:clamp(75px,15vw,125px);
+  line-height:1.05;
+  text-shadow:0 4px 30px #0005;
+}
+
+.hero-amp {
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px;
+  color:var(--lightgold);
+  margin:10px 0;
+}
+
+.hero-sub {
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  letter-spacing:2px;
+  margin:30px 0;
+}
+
+.open-btn {
+  padding:17px 35px;
+  background:transparent;
+  color:white;
+  border:1px solid var(--lightgold);
+  font-size:10px;
+  letter-spacing:3px;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.open-btn:hover {
+  background:var(--lightgold);
+  color:var(--dark);
+  transform:translateY(-4px);
+}
+
+.open-icon {
+  display:block;
+  font-size:27px;
+  margin-bottom:12px;
+  animation:heartBeat 2s infinite;
+}
+
+@keyframes heartBeat {
+  0%,100% {transform:scale(1)}
+  50% {transform:scale(1.2)}
+}
+
+.hero-bottom {
+  position:absolute;
+  bottom:35px;
+  font-size:12px;
+  letter-spacing:4px;
+  color:var(--lightgold);
+}
+
+/* =========================
+   INVITATION
+========================= */
+
+#invitation {display:none}
+#invitation.open {display:block}
+
+section {
+  padding:100px 22px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.section-label {
+  color:var(--gold);
+  font-size:15px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:17px;
+}
+
+.section-title {
+  font-family:'Cormorant Garamond',serif;
+  font-weight:500;
+  font-size:clamp(42px,8vw,65px);
+  color:var(--wine);
+  line-height:1.1;
+}
+
+.intro {
+  max-width:680px;
+  margin:25px auto;
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  line-height:1.8;
+}
+
+/* =========================
+   ANIMATED TEXT
+========================= */
+
+.reveal {
+  opacity:0;
+  transform:translateY(55px);
+  transition:opacity 1.1s ease,transform 1.1s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.reveal-left {
+  opacity:0;
+  transform:translateX(-55px);
+  transition:all 1s ease;
+}
+
+.reveal-left.visible {
+  opacity:1;
+  transform:translateX(0);
+}
+
+.reveal-right {
+  opacity:0;
+  transform:translateX(55px);
+  transition:all 1s ease;
+}
+
+.reveal-right.visible {
+  opacity:1;
+  transform:translateX(0);
+}
+
+/* =========================
+   WELCOME SECTION
+========================= */
+
+.welcome {
+  background:
+  radial-gradient(circle at 10% 10%,#f2dfd8 0,transparent 35%),
+  var(--cream);
+}
+
+.welcome-decoration {
+  font-size:50px;
+  color:var(--gold);
+  margin-bottom:20px;
+}
+
+.welcome-names {
+  font-size:48px;
+  color:var(--wine);
+  margin-top:25px;
+}
+
+/* =========================
+   SCRATCH CARD
+========================= */
+
+.scratch-section {
+  background:linear-gradient(135deg,#f6e9e2,#f1ded5);
+}
+
+.scratch-section:before,
+.scratch-section:after {
+  content:"✿";
+  position:absolute;
+  font-size:100px;
+  color:#d9b4ad;
+  opacity:.18;
+}
+
+.scratch-section:before {
+  top:30px;
+  left:-25px;
+}
+
+.scratch-section:after {
+  bottom:15px;
+  right:-20px;
+}
+
+.scratch-instruction {
+  font-size:13px;
+  color:#8a706b;
+  margin:22px auto 30px;
+}
+
+.scratch-card {
+  width:min(92%,440px);
+  height:255px;
+  position:relative;
+  margin:auto;
+  background:var(--cream);
+  border:1px solid var(--gold);
+  box-shadow:0 20px 45px #6a3c3c20;
+  overflow:hidden;
+}
+
+.scratch-card:after {
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid #c9a66f;
+  pointer-events:none;
+  z-index:1;
+}
+
+.scratch-message {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle,#fffdf8,#f2e1d5);
+}
+
+.date-month {
+  font-size:14px;
+  letter-spacing:7px;
+  color:var(--gold);
+}
+
+.date-big {
+  font-family:'Cormorant Garamond',serif;
+  font-size:76px;
+  line-height:1.1;
+  color:var(--wine);
+}
+
+.date-year {
+  font-size:16px;
+  letter-spacing:8px;
+  color:var(--gold);
+}
+
+.scratch-message p {
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:18px;
+}
+
+#scratchCanvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  display:block;
+  touch-action:none;
+  cursor:crosshair;
+}
+
+.scratch-card.revealed #scratchCanvas {
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .8s ease;
+}
+
+.scratch-hint {
+  font-family:'Great Vibes',cursive;
+  font-size:32px;
+  color:var(--wine);
+  margin-top:30px;
+}
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+.countdown-section {
+  background:
+  linear-gradient(#62283dE8,#62283dE8),
+  url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1500&q=80')
+  center/cover;
+  color:white;
+}
+
+.countdown-section .section-title {color:white}
+
+.countdown {
+  display:flex;
+  justify-content:center;
+  gap:clamp(18px,6vw,55px);
+  margin-top:45px;
+}
+
+.countdown-item {
+  min-width:55px;
+}
+
+.countdown-item strong {
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,9vw,68px);
+  font-weight:400;
+}
+
+.countdown-item span {
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--lightgold);
+}
+
+/* =========================
+   LOVE STORY
+========================= */
+
+.story {
+  background:var(--cream);
+}
+
+.story-strip {
+  max-width:800px;
+  margin:50px auto 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  align-items:center;
+  text-align:left;
+}
+
+.story-photo {
+  height:360px;
+  overflow:hidden;
+  border:8px solid white;
+  box-shadow:0 12px 35px #492d301c;
+  transform:rotate(-2deg);
+}
+
+.story-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.story-text {
+  padding:20px;
+}
+
+.story-text h3 {
+  font-family:'Great Vibes',cursive;
+  font-size:45px;
+  color:var(--wine);
+  font-weight:400;
+}
+
+.story-text p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+/* =========================
+   PHOTO GALLERY
+========================= */
+
+.gallery {
+  background:#f6eae4;
+}
+
+.gallery-grid {
+  max-width:1000px;
+  margin:50px auto 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.gallery-item {
+  position:relative;
+  height:400px;
+  background:#ead8ce;
+  overflow:hidden;
+  border:6px solid white;
+  box-shadow:0 8px 25px #55302a12;
+  transition:transform .5s;
+}
+
+.gallery-item:first-child {
+  grid-column:span 2;
+  height:390px;
+}
+
+.gallery-item:nth-child(4) {
+  grid-column:span 2;
+}
+
+.gallery-item:hover {
+  transform:translateY(-8px) rotate(1deg);
+}
+
+.gallery-item img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .8s;
+}
+
+.gallery-item:hover img {
+  transform:scale(1.08);
+}
+
+.gallery-caption {
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:35px 10px 17px;
+  background:linear-gradient(transparent,#321923aa);
+  color:white;
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;
+}
+
+/* =========================
+   EVENTS
+========================= */
+
+.events {
+  background:var(--cream);
+}
+
+.event-grid {
+  max-width:950px;
+  margin:55px auto 0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.event-card {
+  position:relative;
+  padding:42px 25px;
+  background:#fffdf9;
+  border:1px solid #e7d5c5;
+  transition:.5s;
+}
+
+.event-card:before {
+  content:"✦";
+  position:absolute;
+  top:15px;
+  right:18px;
+  color:#d7b581;
+  font-size:20px;
+}
+
+.event-card:hover {
+  transform:translateY(-10px);
+  box-shadow:0 18px 35px #6b354018;
+}
+
+.event-card:last-child {
+  grid-column:1/-1;
+  max-width:470px;
+  width:100%;
+  justify-self:center;
+}
+
+.event-icon {
+  font-size:42px;
+  margin-bottom:20px;
+  display:block;
+}
+
+.event-card h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px;
+  color:var(--wine);
+  font-weight:500;
+}
+
+.event-date {
+  font-size:11px;
+  color:var(--gold);
+  letter-spacing:2px;
+  margin:17px 0 10px;
+}
+
+.event-time {
+  font-size:13px;
+  color:var(--text);
+}
+
+.event-description {
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+  line-height:1.55;
+  margin-top:22px;
+}
+
+.dress-code {
+  background:#f4e8df;
+  padding:15px;
+  margin-top:25px;
+  font-size:12px;
+  line-height:1.8;
+  color:var(--wine);
+}
+
+.dress-code strong {
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#a37d4d;
+}
+
+/* =========================
+   VENUE
+========================= */
+
+.venue {
+  background:linear-gradient(135deg,#f3e4dc,#fffaf3);
+}
+
+.venue-box {
+  max-width:650px;
+  margin:45px auto;
+  padding:50px 25px;
+  background:#fffdf9;
+  border:1px solid #dfc9b5;
+  box-shadow:0 15px 40px #6c3b3210;
+}
+
+.venue-icon {
+  font-size:42px;
+  color:var(--gold);
+}
+
+.venue-box h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;
+  color:var(--wine);
+  margin-top:15px;
+}
+
+.venue-box p {
+  font-size:13px;
+  line-height:2;
+  margin-top:20px;
+}
+
+.gold-btn {
+  display:inline-block;
+  padding:16px 30px;
+  margin-top:25px;
+  background:var(--wine);
+  color:white;
+  text-decoration:none;
+  font-size:10px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.gold-btn:hover {
+  background:var(--dark);
+  transform:translateY(-3px);
+}
+
+/* =========================
+   RSVP
+========================= */
+
+.rsvp {
+  background:#f2e1da;
+}
+
+.rsvp-form {
+  max-width:540px;
+  margin:40px auto 0;
+  padding:40px 28px;
+  background:var(--cream);
+  border:1px solid #e5d2c3;
+  box-shadow:0 12px 30px #5b303010;
+  text-align:left;
+}
+
+.rsvp-form>label,
+.field-label {
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:22px 0 10px;
+}
+
+.rsvp-form input:not([type=radio]),
+.rsvp-form select {
+  width:100%;
+  padding:15px;
+  border:1px solid #dfd0c6;
+  background:white;
+  font-family:inherit;
+  font-size:13px;
+  outline:none;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus {
+  border-color:var(--gold);
+}
+
+.attendance {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.attendance label {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.attendance input {
+  accent-color:var(--wine);
+}
+
+.submit-btn {
+  width:100%;
+  padding:17px;
+  margin-top:30px;
+  border:0;
+  background:var(--wine);
+  color:white;
+  font-size:10px;
+  letter-spacing:3px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.submit-btn:hover {
+  background:var(--dark);
+  letter-spacing:4px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  position:relative;
+  padding:90px 20px;
+  text-align:center;
+  background:var(--dark);
+  color:white;
+  overflow:hidden;
+}
+
+.footer-flower {
+  font-size:45px;
+  color:#b88b72;
+  opacity:.55;
+  margin-bottom:20px;
+}
+
+footer h2 {
+  font-size:65px;
+  font-weight:400;
+}
+
+footer p {
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--lightgold);
+  margin-top:20px;
+}
+
+.footer-heart {
+  font-size:25px;
+  margin-top:25px;
+  animation:heartBeat 2s infinite;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:650px) {
+  section {padding:75px 18px}
+
+  .hero {min-height:650px}
+
+  .intro {font-size:21px}
+
+  .story-strip {
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
+  .story-photo {
+    height:320px;
+    max-width:420px;
+    width:100%;
+    margin:auto;
+  }
+
+  .story-text {text-align:center}
+
+  .gallery-grid {
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .gallery-item,
+  .gallery-item:first-child,
+  .gallery-item:nth-child(4) {
+    grid-column:auto;
+    height:225px;
+  }
+
+  .gallery-item:first-child {
+    grid-column:span 2;
+    height:310px;
+  }
+
+  .event-grid {grid-template-columns:1fr}
+
+  .event-card:last-child {
+    grid-column:auto;
+    max-width:none;
+  }
+
+  .countdown {gap:14px}
+
+  .countdown-item {min-width:45px}
+
+  .countdown-item strong {font-size:42px}
+
+  .rsvp-form {padding:28px 19px}
+
+  footer h2 {font-size:53px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  ,::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body class="locked">
+
+<div class="progress-track">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div id="particles"></div>
+
+<!-- FIRST SCREEN -->
+<header class="hero">
+
+  <div class="hero-border"></div>
+
+  <span class="sparkle" style="top:17%;left:15%">✧</span>
+  <span class="sparkle" style="top:25%;right:15%;animation-delay:1s">✦</span>
+  <span class="sparkle" style="bottom:22%;left:20%;animation-delay:2s">✧</span>
+  <span class="sparkle" style="bottom:25%;right:18%;animation-delay:.5s">✦</span>
+
+  <div class="hero-content">
+
+    <div class="hero-top">Together with our families</div>
+
+    <h1>Kashish</h1>
+    <div class="hero-amp">&</div>
+    <h1>Sangam</h1>
+
+    <div class="hero-sub">
+      A beautiful beginning of forever
+    </div>
+
+    <button class="open-btn" onclick="openInvitation()">
+      <span class="open-icon">♡</span>
+      CLICK TO OPEN INVITATION
+    </button>
+
+  </div>
+
+  <div class="hero-bottom">
+    A LITTLE LOVE, A LOT OF FOREVER
+  </div>
+
+</header>
+
+<!-- ENTIRE INVITATION: ONE CONTINUOUS PAGE -->
+
+<main id="invitation">
+
+  <!-- WELCOME -->
+
+  <section class="welcome reveal">
+
+    <div class="welcome-decoration">✿</div>
+
+    <div class="section-label">A new chapter begins</div>
+
+    <h2 class="section-title">
+      With Love & Blessings
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <p class="intro">
+      Some stories are written in the stars,
+      some begin with a smile, and some turn into
+      forever.
+
+      We found ours, and now we cannot wait to
+      celebrate this beautiful journey with the
+      people who mean the most to us.
+    </p>
+
+    <div class="welcome-names script">
+      Two hearts. One forever.
+    </div>
+
+  </section>
+
+  <!-- SCRATCH CARD -->
+
+  <section class="scratch-section reveal">
+    <h2 class="section-title">
+      A Special Day Awaits ♡
+    </h2>
+
+    <p class="scratch-instruction">
+      A little secret is waiting underneath.
+      Scratch the golden card to discover it!
+    </p>
+
+    <div class="scratch-card" id="scratchCard">
+
+      <!-- HIDDEN DATE UNDERNEATH -->
+
+      <div class="scratch-message">
+
+        <div class="date-month">FEBRUARY</div>
+
+        <div class="date-big">10 & 11</div>
+
+        <div class="date-year">2027</div>
+
+        <p>OUR WEDDING CELEBRATIONS</p>
+
+      </div>
+
+      <canvas id="scratchCanvas"></canvas>
+
+    </div>
+
+  </section>
+
+  <!-- COUNTDOWN -->
+
+  <section class="countdown-section reveal">
+
+    <div class="section-label">
+      Until our forever begins
+    </div>
+
+    <h2 class="section-title">
+      The Countdown
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <div class="countdown">
+
+      <div class="countdown-item">
+        <strong id="days">00</strong>
+        <span>DAYS</span>
+      </div>
+
+      <div class="countdown-item">
+        <strong id="hours">00</strong>
+        <span>HOURS</span>
+      </div>
+
+      <div class="countdown-item">
+        <strong id="minutes">00</strong>
+        <span>MINUTES</span>
+      </div>
+
+      <div class="countdown-item">
+        <strong id="seconds">00</strong>
+        <span>SECONDS</span>
+      </div>
+
+    </div>
+
+    <p class="script" style="font-size:35px;margin-top:45px;color:#ead3aa">
+      Every second brings us closer.
+    </p>
+
+  </section>
+
+  <!-- LOVE STORY -->
+
+  <section class="story reveal">
+
+    <div class="section-label">
+      A glimpse into our story
+    </div>
+
+    <h2 class="section-title">
+      Made for Each Other
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <div class="story-strip">
+
+      <div class="story-photo">
+        <img src="/Users/kashrani/Desktop/invite/photos/photo1.jpg" alt="Kashish and Sangam">
+      </div>
+
+      <div class="story-text">
+        <h3>Our little world</h3>
+
+        <p>
+          From beautiful little moments to
+          dreams of a lifetime, every chapter
+          has brought us closer.
+
+          And now, we are ready to begin
+          our favourite one yet.
+        </p>
+
+        <p class="script" style="font-size:35px;color:#702e42">
+          Forever starts here ♡
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PHOTO GALLERY -->
+
+  <section class="gallery reveal">
+
+    <div class="section-label">
+      Our favourite memories
+    </div>
+
+    <h2 class="section-title">
+      Our Little World
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <p class="intro">
+      A thousand little moments, countless
+      memories and one beautiful journey ahead.
+    </p>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item">
+        <img src="/Users/kashrani/Desktop/invite/photos/photo2.jpg" alt="Our favourite chapter">
+        <div class="gallery-caption">Our favourite chapter</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="/Users/kashrani/Desktop/invite/photos/photo3.jpg" alt="Just us">
+        <div class="gallery-caption">Just us ♡</div>
+      </div>
+
+
+
+      <div class="gallery-item">
+        <img src="/Users/kashrani/Desktop/invite/photos/photo5.jpg" alt="Beautiful memories">
+        <div class="gallery-caption">Beautiful memories</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="/Users/kashrani/Desktop/invite/photos/photo6.jpg" alt="Forever">
+        <div class="gallery-caption">Forever begins here</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EVENTS -->
+
+  <section class="events reveal">
+
+    <div class="section-label">
+      The celebrations
+    </div>
+
+    <h2 class="section-title">
+      Let the Festivities Begin
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <p class="intro">
+      Music, colours, traditions, laughter
+      and lots of love. We have so much
+      to celebrate together!
+    </p>
+
+    <div class="event-grid">
+
+      <!-- SANGEET -->
+
+      <div class="event-card reveal-left">
+
+        <span class="event-icon">♫</span>
+
+        <h3>Sangeet Night</h3>
+
+        <div class="event-date">
+          10 FEBRUARY 2027
+        </div>
+
+        <div class="event-time">
+          8:00 PM onwards
+        </div>
+
+        <div class="gold-line"></div>
+
+        <p class="event-description">
+          An evening filled with music, dance,
+          laughter and unforgettable performances.
+
+          Let's dance the night away!
+        </p>
+
+        <div class="dress-code">
+          <strong>DRESS CODE</strong>
+          Indo-Western Attire
+        </div>
+
+      </div>
+
+      <!-- HALDI -->
+
+      <div class="event-card reveal-right">
+
+        <span class="event-icon">🌼</span>
+
+        <h3>Haldi Ceremony</h3>
+
+        <div class="event-date">
+          11 FEBRUARY 2027
+        </div>
+
+        <div class="event-time">
+          10:00 AM onwards
+        </div>
+
+        <div class="gold-line"></div>
+
+        <p class="event-description">
+          A sunny morning of traditions,
+          blessings, laughter and beautiful memories.
+        </p>
+
+        <div class="dress-code">
+          <strong>DRESS CODE</strong>
+          Anything Yellow!
+        </div>
+
+      </div>
+
+      <!-- WEDDING -->
+
+      <div class="event-card reveal">
+
+        <span class="event-icon">♡</span>
+
+        <h3>Wedding & Jaimala</h3>
+
+        <div class="event-date">
+          11 FEBRUARY 2027
+        </div>
+
+        <div class="event-time">
+          7:00 PM onwards
+        </div>
+
+        <div class="gold-line"></div>
+
+        <p class="event-description">
+          The moment we have been waiting for!
+
+          Join us as we exchange garlands and
+          begin our beautiful forever. Wedding
+          rituals and celebrations will continue
+          into the night.
+        </p>
+
+        <div class="dress-code">
+          <strong>DRESS CODE</strong>
+          Dress to Celebrate!
+          <br>
+          Wear your favourite festive or
+          traditional outfit.
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- VENUE -->
+
+  <section class="venue reveal">
+
+    <div class="section-label">
+      We saved a place for you
+    </div>
+
+    <h2 class="section-title">
+      Find Your Way to Us
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <div class="venue-box">
+
+      <div class="venue-icon">⌖</div>
+
+      <h3>Deventure Hotel Karnal</h3>
+
+      <p>
+        NH1, Namaste Chowk Flyover, Pritam Nagar, Sector 14
+        <br>
+        Karnal, Haryana 132001
+      </p>
+      <p>Family contact
+        <br>
+        Bride's side : Father (Sunil Gupta) : 9123290336 and Brother (Aditya Gupta): 9672934398
+        Groom's side : Father (Ramesh Gandhi) : 8295088242
+      </p>
+
+      <a class="gold-btn"
+         href="https://www.google.com/maps/place/Deventure+Hotel+Karnal/@29.6699407,76.9891777,17z/data=!3m1!4b1!4m9!3m8!1s0x390e706be021262b:0x9a468ad24b244d16!5m2!4m1!1i2!8m2!3d29.6699361!4d76.9917526!16s%2Fg%2F1jglz0fxl?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+         target="_blank" rel="noopener">
+        GET DIRECTIONS
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- RSVP -->
+
+  <section class="rsvp reveal">
+
+    <div class="section-label">
+      Kindly respond
+    </div>
+
+    <h2 class="section-title">
+      Will You Join Us?
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <p class="intro">
+      Your presence would mean the world to us.
+
+      Let us know if you can be a part of
+      our special celebrations!
+    </p>
+
+    <form class="rsvp-form"
+          name="wedding-rsvp"
+          method="POST"
+          action="/"
+          data-netlify="true"
+          netlify-honeypot="bot-field">
+
+      <input type="hidden"
+             name="form-name"
+             value="wedding-rsvp">
+
+      <p class="hidden">
+        <label>
+          Don't fill this:
+          <input name="bot-field">
+        </label>
+      </p>
+
+      <label for="guestName">YOUR NAME</label>
+
+      <input id="guestName"
+             type="text"
+             name="guest-name"
+             placeholder="Enter your name"
+             required>
+
+      <label for="phone">PHONE NUMBER</label>
+
+      <input id="phone"
+             type="tel"
+             name="phone"
+             placeholder="Enter your phone number"
+             required>
+
+      <span class="field-label">
+        WILL YOU BE JOINING US?
+      </span>
+
+      <div class="attendance">
+
+        <label>
+          <input type="radio"
+                 name="attendance"
+                 value="Yes"
+                 required
+                 onchange="toggleGuests(true)">
+          Joyfully Accept ♡
+        </label>
+
+        <label>
+          <input type="radio"
+                 name="attendance"
+                 value="No"
+                 onchange="toggleGuests(false)">
+          Regretfully Decline
+        </label>
+
+      </div>
+
+      <div id="guestCount" class="hidden">
+
+        <label for="people">
+          NUMBER OF PEOPLE ATTENDING
+        </label>
+
+        <select id="people" name="number-of-guests">
+
+          <option value="">Select number</option>
+          <option value="1">1 Person</option>
+          <option value="2">2 People</option>
+          <option value="3">3 People</option>
+          <option value="4">4 People</option>
+          <option value="5">5 People</option>
+          <option value="6">6 People</option>
+          <option value="7">7 People</option>
+          <option value="8">8 People</option>
+          <option value="9">9 People</option>
+          <option value="10">10 People</option>
+
+        </select>
+
+      </div>
+
+      <button class="submit-btn" type="submit">
+        SEND MY RSVP ♡
+      </button>
+
+    </form>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-flower">✿</div>
+
+    <h2 class="script">
+      Kashish & Sangam
+    </h2>
+
+    <div class="gold-line"></div>
+
+    <p>
+      A BEAUTIFUL BEGINNING OF FOREVER
+    </p>
+
+    <div class="footer-heart">♡</div>
+
+    <p>
+      MADE WITH LOVE
+    </p>
+
+  </footer>
+
+</main>
+
+<script>
+
+/* =========================
+   OPEN INVITATION
+========================= */
+
+let invitationOpened = false;
+
+function openInvitation() {
+
+  if (invitationOpened) return;
+
+  invitationOpened = true;
+
+  const main = document.getElementById('invitation');
+
+  main.classList.add('open');
+  document.body.classList.remove('locked');
+
+  // Initialize scratch canvas AFTER the page is visible.
+  requestAnimationFrame(() => {
+
+    setupScratch();
+
+    document.querySelectorAll(
+      '.reveal,.reveal-left,.reveal-right'
+    ).forEach(el => observer.observe(el));
+
+    setTimeout(() => {
+      document.querySelector('.welcome').scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+      });
+    },350);
+
+  });
+
+}
+
+/* =========================
+   FLOATING PETALS
+========================= */
+
+const particleContainer =
+  document.getElementById('particles');
+
+const symbols = ['✿','✧','❀','♡','✦'];
+
+for(let i=0;i<20;i++){
+
+  const p = document.createElement('span');
+
+  p.className='particle';
+  p.textContent=symbols[i%symbols.length];
+
+  p.style.left=Math.random()*100+'%';
+
+  p.style.animationDuration=
+    (10+Math.random()*15)+'s';
+
+  p.style.animationDelay=
+    (Math.random()*12)+'s';
+
+  p.style.fontSize=
+    (12+Math.random()*15)+'px';
+
+  particleContainer.appendChild(p);
+
+}
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if(entry.isIntersecting){
+
+      entry.target.classList.add('visible');
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+},{threshold:.12});
+
+document.querySelectorAll(
+  '.reveal,.reveal-left,.reveal-right'
+).forEach(el => observer.observe(el));
+
+/* =========================
+   SCROLL PROGRESS
+========================= */
+
+window.addEventListener('scroll',()=>{
+
+  const scrollTop=window.scrollY;
+
+  const height=
+    document.documentElement.scrollHeight-
+    window.innerHeight;
+
+  const progress=
+    height>0 ? (scrollTop/height)*100 : 0;
+
+  document.getElementById('progressBar')
+    .style.width=progress+'%';
+
+},{passive:true});
+
+/* =========================
+   SCRATCH CARD
+========================= */
+
+const canvas=document.getElementById('scratchCanvas');
+const ctx=canvas.getContext('2d',{
+  willReadFrequently:true
+});
+
+const card=document.getElementById('scratchCard');
+const hint=document.getElementById('scratchHint');
+
+let scratched=false;
+let drawing=false;
+let scratchInitialized=false;
+let strokeCount=0;
+
+function setupScratch(){
+
+  if(scratchInitialized) return;
+
+  const rect=card.getBoundingClientRect();
+
+  if(!rect.width || !rect.height) return;
+
+  // Reduced resolution for better phone performance.
+  const dpr=Math.min(window.devicePixelRatio||1,1.5);
+
+  canvas.width=Math.round(rect.width*dpr);
+  canvas.height=Math.round(rect.height*dpr);
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  // Solid gold covering.
+  const gradient=ctx.createLinearGradient(
+    0,0,rect.width,rect.height
+  );
+
+  gradient.addColorStop(0,'#c5a36f');
+  gradient.addColorStop(.5,'#f2dfb9');
+  gradient.addColorStop(1,'#b18a53');
+
+  ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,rect.width,rect.height);
+
+  // Scratch card text.
+  ctx.textAlign='center';
+  ctx.fillStyle='#785735';
+  ctx.font='28px Montserrat';
+
+  ctx.fillText(
+    '✧  SCRATCH TO REVEAL  ✧',
+    rect.width/2,
+    rect.height/2-8
+  );
+
+  ctx.font='15px Montserrat';
+
+  ctx.fillText(
+    'A SPECIAL DAY AWAITS YOU ♡',
+    rect.width/2,
+    rect.height/2+17
+  );
+
+  // Erase the top layer when touched.
+  ctx.globalCompositeOperation='destination-out';
+  ctx.lineWidth=48;
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+
+  scratchInitialized=true;
+
+}
+
+function startScratch(e){
+
+  if(scratched || !scratchInitialized) return;
+
+  drawing=true;
+  strokeCount=0;
+
+  const rect=canvas.getBoundingClientRect();
+
+  const x=e.clientX-rect.left;
+  const y=e.clientY-rect.top;
+
+  ctx.beginPath();
+  ctx.moveTo(x,y);
+  ctx.lineTo(x+.1,y+.1);
+  ctx.stroke();
+
+  canvas.setPointerCapture(e.pointerId);
+
+}
+
+function moveScratch(e){
+
+  if(!drawing || scratched) return;
+
+  const rect=canvas.getBoundingClientRect();
+
+  const x=e.clientX-rect.left;
+  const y=e.clientY-rect.top;
+
+  ctx.lineTo(x,y);
+  ctx.stroke();
+
+  strokeCount++;
+
+}
+
+function finishScratch(){
+
+  if(!drawing || scratched) return;
+
+  drawing=false;
+
+  if(strokeCount===0) return;
+
+  // Read the card only once per completed stroke.
+  const pixels=ctx.getImageData(
+    0,0,canvas.width,canvas.height
+  ).data;
+
+  let erased=0;
+  let total=0;
+
+  for(let i=3;i<pixels.length;i+=64){
+
+    total++;
+
+    if(pixels[i]<128) erased++;
+
+  }
+
+  const percentage=erased/total;
+
+  if(percentage>=.25){
+
+    scratched=true;
+
+    card.classList.add('revealed');
+
+    hint.textContent=
+      'We cannot wait to celebrate with you! ♡';
+
+    setTimeout(()=>{
+      canvas.style.display='none';
+    },850);
+
+  }
+
+}
+
+canvas.addEventListener('pointerdown',startScratch);
+canvas.addEventListener('pointermove',moveScratch);
+canvas.addEventListener('pointerup',finishScratch);
+canvas.addEventListener('pointercancel',finishScratch);
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+const weddingDate =
+  new Date('2027-02-10T19:00:00+05:30').getTime();
+
+function updateCountdown(){
+
+  const distance=weddingDate-Date.now();
+
+  if(distance<=0){
+
+    ['days','hours','minutes','seconds'].forEach(id=>{
+      document.getElementById(id).textContent='00';
+    });
+
+    return;
+
+  }
+
+  document.getElementById('days').textContent=
+    Math.floor(distance/86400000);
+
+  document.getElementById('hours').textContent=
+    Math.floor((distance%86400000)/3600000);
+
+  document.getElementById('minutes').textContent=
+    Math.floor((distance%3600000)/60000);
+
+  document.getElementById('seconds').textContent=
+    Math.floor((distance%60000)/1000);
+
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* =========================
+   RSVP
+========================= */
+
+function toggleGuests(show){
+
+  const box=document.getElementById('guestCount');
+  const people=document.getElementById('people');
+
+  box.classList.toggle('hidden',!show);
+
+  people.required=show;
+
+  if(!show) people.value='';
+
+}
+
+</script>
+
+</body>
+</html>
