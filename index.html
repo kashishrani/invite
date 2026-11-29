@@ -80,7 +80,7 @@ button {font-family:inherit}
 }
 
 .gold-line {
-  width:70px;
+  width:500px;
   height:1px;
   background:var(--gold);
   margin:25px auto;
@@ -145,7 +145,7 @@ button {font-family:inherit}
 
 .hero-top {
   color:var(--lightgold);
-  font-size:10px;
+  font-size:15px;
   letter-spacing:5px;
   margin-bottom:35px;
   text-transform:uppercase;
@@ -205,7 +205,7 @@ button {font-family:inherit}
 .hero-bottom {
   position:absolute;
   bottom:35px;
-  font-size:9px;
+  font-size:12px;
   letter-spacing:4px;
   color:var(--lightgold);
 }
@@ -226,7 +226,7 @@ section {
 
 .section-label {
   color:var(--gold);
-  font-size:10px;
+  font-size:15px;
   letter-spacing:4px;
   text-transform:uppercase;
   margin-bottom:17px;
@@ -296,7 +296,7 @@ section {
 }
 
 .welcome-decoration {
-  font-size:35px;
+  font-size:50px;
   color:var(--gold);
   margin-bottom:20px;
 }
@@ -525,7 +525,7 @@ section {
 
 .gallery-item {
   position:relative;
-  height:290px;
+  height:400px;
   background:#ead8ce;
   overflow:hidden;
   border:6px solid white;
@@ -932,7 +932,7 @@ footer p {
 
     <button class="open-btn" onclick="openInvitation()">
       <span class="open-icon">♡</span>
-      OPEN YOUR INVITATION
+      CLICK TO OPEN INVITATION
     </button>
 
   </div>
@@ -980,13 +980,8 @@ footer p {
   <!-- SCRATCH CARD -->
 
   <section class="scratch-section reveal">
-
-    <div class="section-label">
-      We have a little surprise
-    </div>
-
     <h2 class="section-title">
-      A Special Day Awaits
+      A Special Day Awaits ♡
     </h2>
 
     <p class="scratch-instruction">
@@ -1012,10 +1007,6 @@ footer p {
 
       <canvas id="scratchCanvas"></canvas>
 
-    </div>
-
-    <div class="scratch-hint" id="scratchHint">
-      Scratch here with love ♡
     </div>
 
   </section>
@@ -1081,7 +1072,7 @@ footer p {
     <div class="story-strip">
 
       <div class="story-photo">
-        <img src="photos/couple1.jpg" alt="Kashish and Sangam">
+        <img src="/Users/kashrani/Desktop/invite/photos/photo1.jpg" alt="Kashish and Sangam">
       </div>
 
       <div class="story-text">
@@ -1127,27 +1118,24 @@ footer p {
     <div class="gallery-grid">
 
       <div class="gallery-item">
-        <img src="photos/couple1.jpg" alt="Our favourite chapter">
+        <img src="/Users/kashrani/Desktop/invite/photos/photo2.jpg" alt="Our favourite chapter">
         <div class="gallery-caption">Our favourite chapter</div>
       </div>
 
       <div class="gallery-item">
-        <img src="photos/couple2.jpg" alt="Just us">
+        <img src="/Users/kashrani/Desktop/invite/photos/photo3.jpg" alt="Just us">
         <div class="gallery-caption">Just us ♡</div>
       </div>
 
-      <div class="gallery-item">
-        <img src="photos/couple3.jpg" alt="Together">
-        <div class="gallery-caption">Together</div>
-      </div>
+
 
       <div class="gallery-item">
-        <img src="photos/couple4.jpg" alt="Beautiful memories">
+        <img src="/Users/kashrani/Desktop/invite/photos/photo5.jpg" alt="Beautiful memories">
         <div class="gallery-caption">Beautiful memories</div>
       </div>
 
       <div class="gallery-item">
-        <img src="photos/couple5.jpg" alt="Forever">
+        <img src="/Users/kashrani/Desktop/invite/photos/photo6.jpg" alt="Forever">
         <div class="gallery-caption">Forever begins here</div>
       </div>
 
@@ -1190,7 +1178,7 @@ footer p {
         </div>
 
         <div class="event-time">
-          7:00 PM onwards
+          8:00 PM onwards
         </div>
 
         <div class="gold-line"></div>
@@ -1234,9 +1222,7 @@ footer p {
 
         <div class="dress-code">
           <strong>DRESS CODE</strong>
-          Anything but Yellow!
-          <br>
-          Let the bride shine in yellow.
+          Anything Yellow!
         </div>
 
       </div>
@@ -1300,16 +1286,21 @@ footer p {
 
       <div class="venue-icon">⌖</div>
 
-      <h3>[Venue Name]</h3>
+      <h3>Deventure Hotel Karnal</h3>
 
       <p>
-        [Full Venue Address]
+        NH1, Namaste Chowk Flyover, Pritam Nagar, Sector 14
         <br>
-        [City, State, PIN Code]
+        Karnal, Haryana 132001
+      </p>
+      <p>Family contact
+        <br>
+        Bride's side : Father (Sunil Gupta) : 9123290336 and Brother (Aditya Gupta): 9672934398
+        Groom's side : Father (Ramesh Gandhi) : 8295088242
       </p>
 
       <a class="gold-btn"
-         href="https://www.google.com/maps"
+         href="https://www.google.com/maps/place/Deventure+Hotel+Karnal/@29.6699407,76.9891777,17z/data=!3m1!4b1!4m9!3m8!1s0x390e706be021262b:0x9a468ad24b244d16!5m2!4m1!1i2!8m2!3d29.6699361!4d76.9917526!16s%2Fg%2F1jglz0fxl?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
          target="_blank" rel="noopener">
         GET DIRECTIONS
       </a>
@@ -1619,7 +1610,7 @@ function setupScratch(){
   // Scratch card text.
   ctx.textAlign='center';
   ctx.fillStyle='#785735';
-  ctx.font='13px Montserrat';
+  ctx.font='28px Montserrat';
 
   ctx.fillText(
     '✧  SCRATCH TO REVEAL  ✧',
@@ -1627,10 +1618,10 @@ function setupScratch(){
     rect.height/2-8
   );
 
-  ctx.font='10px Montserrat';
+  ctx.font='15px Montserrat';
 
   ctx.fillText(
-    'A SPECIAL DAY AWAITS YOU',
+    'A SPECIAL DAY AWAITS YOU ♡',
     rect.width/2,
     rect.height/2+17
   );
