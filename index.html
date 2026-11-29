@@ -836,6 +836,20 @@ section {
 .submit-btn:hover {
   background:var(--dark);
 }
+.submit-btn:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+.rsvp-status {
+  margin-top:18px;
+  font-size:13px;
+  line-height:1.7;
+  text-align:center;
+  color:var(--wine);
+}
+.rsvp-status:empty {
+  display:none;
+}
 
 /* FOOTER */
 
@@ -1435,13 +1449,9 @@ footer p {
     </p>
 
     <form class="rsvp-form"
+          id="rsvpForm"
           name="wedding-rsvp"
-          method="POST"
-          action="/"
-          data-netlify="true"
-          netlify-honeypot="bot-field">
-
-      <input type="hidden" name="form-name" value="wedding-rsvp">
+          method="POST">
 
       <p class="hidden">
         <label>Don't fill this:
@@ -1507,6 +1517,7 @@ footer p {
       <button class="submit-btn" type="submit">
         SEND MY RSVP ♡
       </button>
+      <p id="rsvpStatus" class="rsvp-status" role="status" aria-live="polite"></p>
     </form>
   </section>
 
@@ -1849,6 +1860,46 @@ function toggleGuests(show) {
     people.value = '';
   }
 }
+
+/* RSVP SUBMISSION -> Google Sheet (see google-apps-script.gs) */
+// Paste your Apps Script Web App URL here (ends with /exec)
+const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzeXFM5rUvcEXx81yGydZ_HJEI1j6Dl-31SPkx0R4c4WZ8itvAEgNkYh_kPSiAsb1JZHg/exec';
+
+const rsvpForm = document.getElementById('rsvpForm');
+const rsvpStatus = document.getElementById('rsvpStatus');
+
+rsvpForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = rsvpForm.querySelector('.submit-btn');
+
+  if (RSVP_ENDPOINT.indexOf('https://script.google.com/') !== 0) {
+    rsvpStatus.textContent = 'RSVP is not set up yet. Please contact us directly.';
+    return;
+  }
+
+  btn.disabled = true;
+  rsvpStatus.textContent = 'Sending your RSVP...';
+
+  try {
+    const res = await fetch(RSVP_ENDPOINT, {
+      method: 'POST',
+      body: new URLSearchParams(new FormData(rsvpForm))
+    });
+    const data = await res.json();
+    if (data.result !== 'success') throw new Error(data.error || 'Failed');
+
+    const attending = rsvpForm.querySelector('input[name="attendance"]:checked').value === 'Yes';
+    rsvpStatus.textContent = attending
+      ? 'Thank you! We can\'t wait to celebrate with you ♡'
+      : 'Thank you for letting us know. You will be missed ♡';
+    rsvpForm.reset();
+    toggleGuests(false);
+  } catch (err) {
+    rsvpStatus.textContent = 'Sorry, something went wrong. Please try again.';
+  } finally {
+    btn.disabled = false;
+  }
+});
 </script>
 
 </body>
