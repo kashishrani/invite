@@ -132,6 +132,43 @@ button, a {
   background:var(--gold);
 }
 
+/* BACKGROUND MUSIC BUTTON */
+
+.music-button {
+  position:fixed;
+  z-index:100;
+  right:20px;
+  bottom:22px;
+  width:52px;
+  height:52px;
+  border:1px solid var(--lightgold);
+  border-radius:50%;
+  background:var(--wine);
+  color:white;
+  font-size:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 5px 20px #0003;
+  transition:transform .3s, background .3s;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.music-button:hover {
+  transform:scale(1.08);
+  background:var(--dark);
+}
+
+.music-button.playing {
+  animation:musicPulse 2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%,100% {box-shadow:0 5px 20px #0003}
+  50% {box-shadow:0 5px 25px #c19a6280}
+}
+
 /* OPENING SCREEN */
 
 .hero {
@@ -836,10 +873,12 @@ section {
 .submit-btn:hover {
   background:var(--dark);
 }
+
 .submit-btn:disabled {
   opacity:.6;
   cursor:wait;
 }
+
 .rsvp-status {
   margin-top:18px;
   font-size:13px;
@@ -847,6 +886,7 @@ section {
   text-align:center;
   color:var(--wine);
 }
+
 .rsvp-status:empty {
   display:none;
 }
@@ -917,7 +957,6 @@ footer p {
 /* MOBILE */
 
 @media (max-width:600px) {
-
   section {
     padding:65px 17px;
   }
@@ -1033,12 +1072,18 @@ footer p {
   footer {
     padding:65px 17px;
   }
+
+  .music-button {
+    width:48px;
+    height:48px;
+    right:15px;
+    bottom:18px;
+  }
 }
 
 /* VERY SMALL PHONES */
 
 @media (max-width:360px) {
-
   section {
     padding:55px 13px;
   }
@@ -1097,6 +1142,23 @@ footer p {
 </head>
 
 <body class="locked">
+
+<!-- BACKGROUND MUSIC -->
+<audio id="weddingMusic" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+  Your browser does not support audio playback.
+</audio>
+
+<!-- FLOATING MUSIC CONTROL -->
+<button
+  id="musicButton"
+  class="music-button hidden"
+  type="button"
+  aria-label="Pause background music"
+  title="Pause music"
+>
+  <span id="musicIcon">♫</span>
+</button>
 
 <div class="progress-track">
   <div class="progress-bar" id="progressBar"></div>
@@ -1239,8 +1301,7 @@ footer p {
 
     <div class="story-strip">
       <div class="story-photo">
-        <img src="photo1.jpg" alt="Kashish and Sangam"
-             loading="lazy">
+        <img src="photo1.jpg" alt="Kashish and Sangam" loading="lazy">
       </div>
 
       <div class="story-text">
@@ -1317,7 +1378,7 @@ footer p {
 
         <div class="dress-code">
           <strong>DRESS CODE</strong>
-          Anything in yellow color!
+          Anything but Yellow!
         </div>
       </div>
 
@@ -1508,6 +1569,53 @@ const invitation = document.getElementById('invitation');
 
 let invitationOpened = false;
 
+/* BACKGROUND MUSIC */
+
+const weddingMusic = document.getElementById('weddingMusic');
+const musicButton = document.getElementById('musicButton');
+const musicIcon = document.getElementById('musicIcon');
+
+let musicPlaying = false;
+
+function playWeddingMusic() {
+  weddingMusic.volume = 0.5;
+
+  weddingMusic.play()
+    .then(() => {
+      musicPlaying = true;
+      musicButton.classList.add('playing');
+      musicIcon.textContent = '♫';
+      musicButton.setAttribute('aria-label','Pause background music');
+      musicButton.title = 'Pause music';
+    })
+    .catch((error) => {
+      musicPlaying = false;
+      musicButton.classList.remove('playing');
+      musicIcon.textContent = '▶';
+      musicButton.setAttribute('aria-label','Play background music');
+      musicButton.title = 'Play music';
+    });
+}
+
+function pauseWeddingMusic() {
+  weddingMusic.pause();
+  musicPlaying = false;
+  musicButton.classList.remove('playing');
+  musicIcon.textContent = '▶';
+  musicButton.setAttribute('aria-label','Play background music');
+  musicButton.title = 'Play music';
+}
+
+musicButton.addEventListener('click', function() {
+  if (musicPlaying) {
+    pauseWeddingMusic();
+  } else {
+    playWeddingMusic();
+  }
+});
+
+/* OPEN INVITATION CLICK */
+
 openButton.addEventListener('click', function() {
   if (invitationOpened) return;
 
@@ -1517,6 +1625,10 @@ openButton.addEventListener('click', function() {
   document.body.classList.remove('locked');
 
   openButton.disabled = true;
+
+  // Show music control and start music after the guest's click.
+  musicButton.classList.remove('hidden');
+  playWeddingMusic();
 
   requestAnimationFrame(() => {
     setupScratch();
@@ -1720,7 +1832,6 @@ function checkScratchProgress() {
   let erased = 0;
   let total = 0;
 
-  // Sample alpha values across the canvas.
   const step = 160;
 
   for (let i=3; i<pixels.length; i+=step) {
@@ -1822,8 +1933,8 @@ function toggleGuests(show) {
   }
 }
 
-/* RSVP SUBMISSION -> Google Sheet (see google-apps-script.gs) */
-// Paste your Apps Script Web App URL here (ends with /exec)
+/* RSVP SUBMISSION -> GOOGLE SHEET */
+
 const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzeXFM5rUvcEXx81yGydZ_HJEI1j6Dl-31SPkx0R4c4WZ8itvAEgNkYh_kPSiAsb1JZHg/exec';
 
 const rsvpForm = document.getElementById('rsvpForm');
@@ -1831,6 +1942,7 @@ const rsvpStatus = document.getElementById('rsvpStatus');
 
 rsvpForm.addEventListener('submit', async function(e) {
   e.preventDefault();
+
   const btn = rsvpForm.querySelector('.submit-btn');
 
   if (RSVP_ENDPOINT.indexOf('https://script.google.com/') !== 0) {
@@ -1846,17 +1958,27 @@ rsvpForm.addEventListener('submit', async function(e) {
       method: 'POST',
       body: new URLSearchParams(new FormData(rsvpForm))
     });
-    const data = await res.json();
-    if (data.result !== 'success') throw new Error(data.error || 'Failed');
 
-    const attending = rsvpForm.querySelector('input[name="attendance"]:checked').value === 'Yes';
+    const data = await res.json();
+
+    if (data.result !== 'success') {
+      throw new Error(data.error || 'Failed');
+    }
+
+    const attending =
+      rsvpForm.querySelector('input[name="attendance"]:checked').value === 'Yes';
+
     rsvpStatus.textContent = attending
       ? 'Thank you! We can\'t wait to celebrate with you ♡'
       : 'Thank you for letting us know. You will be missed ♡';
+
     rsvpForm.reset();
     toggleGuests(false);
+
   } catch (err) {
-    rsvpStatus.textContent = 'Sorry, something went wrong. Please try again.';
+    rsvpStatus.textContent =
+      'Sorry, something went wrong. Please try again.';
+
   } finally {
     btn.disabled = false;
   }
